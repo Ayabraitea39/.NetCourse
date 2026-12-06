@@ -37,6 +37,23 @@ namespace ClothingShop.Api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "T-Shirts"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Pants"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Jackets"
+                        });
                 });
 
             modelBuilder.Entity("ClothingShop.Api.Models.Customer", b =>
@@ -140,6 +157,9 @@ namespace ClothingShop.Api.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("ImageUrl")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -156,6 +176,38 @@ namespace ClothingShop.Api.Migrations
                     b.HasIndex("CategoryId");
 
                     b.ToTable("Products");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CategoryId = 1,
+                            Description = "100% cotton",
+                            ImageUrl = "/images/white-tshirt.avif",
+                            Name = "Classic T-Shirt",
+                            Price = 19.99m,
+                            Stock = 50
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CategoryId = 2,
+                            Description = "Stretch denim",
+                            ImageUrl = "/images/blue-jeans.webp",
+                            Name = "Slim Fit Jeans",
+                            Price = 49.50m,
+                            Stock = 30
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CategoryId = 3,
+                            Description = "Warm and light",
+                            ImageUrl = "/images/leather-jacket.jpg",
+                            Name = "Winter Jacket",
+                            Price = 79.00m,
+                            Stock = 20
+                        });
                 });
 
             modelBuilder.Entity("ClothingShop.Api.Models.Order", b =>
