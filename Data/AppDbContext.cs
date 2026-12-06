@@ -34,5 +34,19 @@ public class AppDbContext : DbContext
             .IsUnique();
 
 
+        // Seed data goes here
+        modelBuilder.Entity<Category>().HasData(
+            new Category { Id = 1, Name = "T-Shirts" },
+            new Category { Id = 2, Name = "Pants" },
+            new Category { Id = 3, Name = "Jackets" }
+        );
+
+        modelBuilder.Entity<Product>().HasData(
+            new Product { Id = 1, Name = "Classic T-Shirt", Description = "100% cotton", Price = 19.99m, Stock = 50, CategoryId = 1, ImageUrl = "/images/white-tshirt.avif" },
+            new Product { Id = 2, Name = "Slim Fit Jeans", Description = "Stretch denim", Price = 49.50m, Stock = 30, CategoryId = 2, ImageUrl = "/images/blue-jeans.webp" },
+            new Product { Id = 3, Name = "Winter Jacket", Description = "Warm and light", Price = 79.00m, Stock = 20, CategoryId = 3, ImageUrl = "/images/leather-jacket.jpg" }
+        );
     }
+
+
 }
