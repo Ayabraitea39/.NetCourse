@@ -183,7 +183,7 @@ namespace ClothingShop.Api.Migrations
                             Id = 1,
                             CategoryId = 1,
                             Description = "100% cotton",
-                            ImageUrl = "/images/white-tshirt.avif",
+                            ImageUrl = "/images/Men/white-tshirt.avif",
                             Name = "Classic T-Shirt",
                             Price = 19.99m,
                             Stock = 50
@@ -193,7 +193,7 @@ namespace ClothingShop.Api.Migrations
                             Id = 2,
                             CategoryId = 2,
                             Description = "Stretch denim",
-                            ImageUrl = "/images/blue-jeans.webp",
+                            ImageUrl = "/images/Men/blue-jeans.webp",
                             Name = "Slim Fit Jeans",
                             Price = 49.50m,
                             Stock = 30
@@ -203,7 +203,7 @@ namespace ClothingShop.Api.Migrations
                             Id = 3,
                             CategoryId = 3,
                             Description = "Warm and light",
-                            ImageUrl = "/images/leather-jacket.jpg",
+                            ImageUrl = "/images/Men/leather-jacket.jpg",
                             Name = "Winter Jacket",
                             Price = 79.00m,
                             Stock = 20
