@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
-import { Plus,ArrowLeft } from "lucide-react";
+import { useSearchParams, Link } from "react-router-dom";
+import { Plus, ArrowLeft } from "lucide-react";
 import { API_URL } from "../../config";
+import { useCart } from "../Cart/CartContext";
 import "./Shop.css";
 
 const CATEGORIES = [
@@ -12,8 +13,10 @@ const CATEGORIES = [
 ];
 
 function Shop() {
+  const { addItem } = useCart();
   const [searchParams, setSearchParams] = useSearchParams();
   const categoryId = searchParams.get("categoryId");
+  const search = searchParams.get("search") || "";
 
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -23,11 +26,12 @@ function Shop() {
     setLoading(true);
     setError("");
 
-    const url = categoryId
-      ? `${API_URL}/api/products?categoryId=${categoryId}`
-      : `${API_URL}/api/products`;
+    const params = new URLSearchParams();
+    if (categoryId) params.set("categoryId", categoryId);
+    if (search) params.set("search", search);
+    const query = params.toString();
 
-    fetch(url)
+    fetch(`${API_URL}/api/products${query ? `?${query}` : ""}`)
       .then((res) => {
         if (!res.ok) throw new Error("Request failed");
         return res.json();
@@ -35,39 +39,65 @@ function Shop() {
       .then((data) => setProducts(data))
       .catch(() => setError("Could not load products."))
       .finally(() => setLoading(false));
-  }, [categoryId]);
+  }, [categoryId, search]);
 
   function selectCategory(id) {
-    if (id === null) setSearchParams({});
-    else setSearchParams({ categoryId: id });
+    const next = {};
+    if (id !== null) next.categoryId = id;
+    if (search) next.search = search;
+    setSearchParams(next);
+  }
+
+  function changeSearch(value) {
+    const next = {};
+    if (categoryId) next.categoryId = categoryId;
+    if (value) next.search = value;
+    setSearchParams(next, { replace: true });
   }
 
   return (
     <section className="shop">
-      <Link to="/" className="back-link">
-  <ArrowLeft size={20} /> Back to home
-</Link>
-      <div className="shop-top">
-        <h1>Shop the collection</h1>
-        <div className="pills">
-          {CATEGORIES.map((c) => {
-            const active =
-              (c.id === null && !categoryId) || String(c.id) === categoryId;
-            return (
-              <button
-                key={c.label}
-                className={active ? "pill active" : "pill"}
-                onClick={() => selectCategory(c.id)}
-              >
-                {c.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+    <div className="shop-top">
+  <div className="title-row">
+    <Link to="/" className="back-link" aria-label="Back to home">
+      <ArrowLeft size={36} />
+    </Link>
+    <h1>Shop the collection</h1>
+  </div>
+
+  <input
+    className="shop-search"
+    type="search"
+    placeholder="Search products..."
+    value={search}
+    onChange={(e) => changeSearch(e.target.value)}
+  />
+
+  <div className="pills">
+    {CATEGORIES.map((c) => {
+      const active =
+        (c.id === null && !categoryId) || String(c.id) === categoryId;
+      return (
+        <button
+          key={c.label}
+          className={active ? "pill active" : "pill"}
+          onClick={() => selectCategory(c.id)}
+        >
+          {c.label}
+        </button>
+      );
+    })}
+  </div>
+</div>
 
       {loading && <p className="shop-msg">Loading...</p>}
       {error && <p className="shop-msg">{error}</p>}
+
+      {!loading && !error && products.length === 0 && (
+        <p className="shop-msg">
+          No products found{search ? ` for "${search}"` : ""}.
+        </p>
+      )}
 
       {!loading && !error && (
         <div className="product-grid">
@@ -83,7 +113,11 @@ function Shop() {
               </div>
               <p className="product-category">{p.categoryName}</p>
 
-              <button className="add-btn" disabled={p.stock === 0}>
+              <button
+                className="add-btn"
+                disabled={p.stock === 0}
+                onClick={() => addItem(p)}
+              >
                 {p.stock === 0 ? "Out of stock" : "Add to bag"}
                 <Plus size={18} />
               </button>

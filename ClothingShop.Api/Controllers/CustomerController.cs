@@ -39,8 +39,8 @@ public class CustomersController : ControllerBase
             return BadRequest("Full name, email, phone and city are required.");
 
         var email = dto.Email.Trim().ToLower();
-        if (await _context.Customers.AnyAsync(c => c.Email == email))
-            return Conflict("A customer with this email already exists.");
+        var existing = await _context.Customers.FirstOrDefaultAsync(c => c.Email == email);
+        if (existing != null) return ToDto(existing);
 
         var customer = new Customer
         {

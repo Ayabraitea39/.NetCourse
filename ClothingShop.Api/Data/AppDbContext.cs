@@ -15,6 +15,7 @@ public class AppDbContext : DbContext
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
 
+    public DbSet<User> Users => Set<User>();
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Product>()
@@ -46,6 +47,17 @@ public class AppDbContext : DbContext
             new Product { Id = 2, Name = "Slim Fit Jeans", Description = "Stretch denim", Price = 49.50m, Stock = 30, CategoryId = 2, ImageUrl = "/images/Men/blue-jeans.webp" },
             new Product { Id = 3, Name = "Winter Jacket", Description = "Warm and light", Price = 79.00m, Stock = 20, CategoryId = 3, ImageUrl = "/images/Men/leather-jacket.jpg" }
         );
+        modelBuilder.Entity<User>()
+    .Property(u => u.Role)
+    .HasMaxLength(20);
+
+        modelBuilder.Entity<User>()
+        .Property(u => u.Email)
+        .HasMaxLength(256);
+
+        modelBuilder.Entity<User>()
+            .HasIndex(u => u.Email)
+            .IsUnique();
     }
 
 
