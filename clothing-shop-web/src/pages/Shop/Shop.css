@@ -1,5 +1,13 @@
 .shop { padding: 40px 56px 80px; }
 
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+.back-link { flex-shrink: 0; }
 .shop-top {
   display: flex;
   align-items: flex-end;
@@ -8,29 +16,44 @@
   padding-bottom: 28px;
   border-bottom: 1px solid var(--line);
   margin-bottom: 40px;
+    flex-wrap: wrap;
 }
+.shop-search {
+  flex: 1;
+  min-width: 180px;
+  max-width: 340px;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--brown);
+  background: #fffaf5;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 14px 22px;
+  margin: 0;
+  outline: none;
+}
+.shop-search:focus { border-color: var(--brown); }
 
 .back-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-weight: 500;
+  justify-content: center;
   color: var(--muted);
-  margin-bottom: 24px;
   transition: color 0.2s, transform 0.2s;
 }
 .back-link:hover {
   color: var(--brown);
-  transform: translateX(-3px);
+  transform: translateX(-4px);
 }
 
 .shop-top h1 {
   font-family: "Playfair Display", serif;
-  font-size: clamp(40px, 6vw, 80px);
+  font-size: clamp(32px, 3.6vw, 56px);
   font-weight: 500;
   letter-spacing: -0.04em;
   line-height: 1;
   margin: 0;
+    white-space: nowrap;
 }
 
 .pills { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -109,6 +132,7 @@
   .shop { padding: 28px 20px 56px; }
   .shop-top { flex-direction: column; align-items: flex-start; }
   .product-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .shop-search { max-width: 100%; width: 100%; }
 }
 @media (max-width: 560px) {
   .product-grid { grid-template-columns: 1fr; }

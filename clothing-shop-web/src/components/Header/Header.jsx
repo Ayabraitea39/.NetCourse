@@ -1,10 +1,12 @@
 import { Link, NavLink } from "react-router-dom";
-import { Search, Heart, ShoppingBag } from "lucide-react";
+import { Heart, ShoppingBag,User } from "lucide-react";
 import "./Header.css";
-
-const cartCount = 0; // becomes real when we build the cart
+import { useCart } from "../../pages/Cart/CartContext";
+import { useAuth } from "../../context/AuthContext";
 
 function Header() {
+  const { count: cartCount } = useCart();
+  const { user, logout } = useAuth();
   return (
     <header className="site-header">
       <Link to="/" className="logo">
@@ -17,13 +19,26 @@ function Header() {
       </nav>
 
       <div className="header-icons">
-        <Search size={22} />
-        <Heart size={22} />
-        <Link to="/cart" className="cart-link">
-          <ShoppingBag size={22} />
-          {cartCount > 0 && <span className="cart-count">{cartCount}</span>}
-        </Link>
-      </div>
+{user ? (
+  <div className="user-menu">
+    <span className="user-hello">
+      Hi, <strong>{user.fullName.split(" ")[0]}</strong>
+    </span>
+    <button type="button" className="logout-btn" onClick={logout}>
+      Log out
+    </button>
+  </div>
+) : (
+  <Link to="/signup" aria-label="Account">
+    <User size={22} />
+  </Link>
+)}
+  <Heart size={22} />
+  <Link to="/cart" className="cart-link">
+    <ShoppingBag size={22} />
+    {cartCount > 0 && <span className="cart-count">{cartCount}</span>}
+  </Link>
+</div>
     </header>
   );
 }
